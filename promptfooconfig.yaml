@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: |
+  "This test is meant to refine the prompt given to LLM, so that the LLM output is well formatted."
+
+env:
+  LLAMA_BASE_URL: "http://localhost:26001"
+  REQUEST_TIMEOUT_MS: 30000
+
+prompts:
+  - file://evals/prompts/prompt.md
+
+providers:
+  - id: llama
+    config:
+      n_predict: 512
+      temperature: 0.1
+    label: llama:gladys
+
+tests:
+  - file://evals/tests/base.yaml
+
+defaultTest:
+  assert:
+    - type: llm-rubric
+      value: |
+        Score if the `Output` is similar and keep the `ASR input` consistency and intent.
+        mode: {{mode}}
+        input: {{input}}
+      provider:
+        id: ollama:chat:gemma4
+        config:
+          modalities: [text]
+
+scenarios: []
+extensions: []
+evaluateOptions: {}
+derivedMetrics: []

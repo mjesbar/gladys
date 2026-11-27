@@ -16,24 +16,34 @@
 #define LLAMA_SERVER_BINARY "llama-server"
 #endif
 
-static QString llama_dir() {
-  return QCoreApplication::applicationDirPath() + "/llama/llama-b9265";
-}
+static QString llama_dir() { return QCoreApplication::applicationDirPath() + "/llama/llama-b9265"; }
 
 QString llama_server_program() { return llama_dir() + "/" + LLAMA_SERVER_BINARY; }
 
 QStringList llama_server_args() {
-  return QStringList() << "--model" << selected_model_path(ModelKind::Llm) << "--ctx-size" << "4096"
-                       << "--temperature" << "0.7"
-                       << "--top-p" << "0.9"
-                       << "--reasoning" << "off"
-                       << "--reasoning-budget" << "0"
-                       << "--n-gpu-layers" << "16"
-                       << "--flash-attn" << "on"
-                       << "--cache-type-k" << "q4_0"
-                       << "--repeat-penalty" << "1.15"
-                       << "--repeat-last-n" << "16"
-                       << "--port" << QString::number(LLM_PORT);
+  return {"--model",
+    selected_model_path(ModelKind::Llm),
+    "--ctx-size",
+    "2048",
+    "--parallel",
+    "1",
+    "--temperature",
+    "0.1",
+    "--repeat-penalty",
+    "1.0",
+    "--repeat-last-n",
+    "32",
+    "--presence-penalty",
+    "0.2",
+    "--reasoning",
+    "off",
+    "--reasoning-budget",
+    "0",
+    "--n-gpu-layers",
+    "99",
+    "--mlock",
+    "--port",
+    QString::number(LLM_PORT)};
 }
 
 QProcessEnvironment llama_server_env() {
