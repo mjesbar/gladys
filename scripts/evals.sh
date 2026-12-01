@@ -2,11 +2,11 @@
 # Evals - Serves one LLM with llama-server, runs its promptfoo eval, stops the server on exit.
 MODEL="${1:?usage: scripts/evals.sh <qwen3_5|qwen2_5|llama3_2|granite3_1|falcon3>}"
 case "$MODEL" in
-  qwen3_5) GGUF="Qwen3.5-0.8B-Q8_0.gguf" ;;
-  qwen2_5) GGUF="qwen2.5-0.5b-instruct-q8_0.gguf" ;;
-  llama3_2) GGUF="Llama-3.2-1B-Instruct-Q4_K_M.gguf" ;;
-  granite3_1) GGUF="granite-3.1-1b-a400m-instruct-Q5_K_M.gguf" ;;
-  falcon3) GGUF="Falcon3-1B-Instruct-Q4_K_M.gguf" ;;
+  qwen3_5) GGUF="Qwen3.5-0.8B-Q8_0.gguf"; PFPLABEL="llama:qwen3_5-0_8b" ;;
+  qwen2_5) GGUF="qwen2.5-0.5b-instruct-q8_0.gguf"; PFPLABEL="llama:qwen2_5-0_5b" ;;
+  llama3_2) GGUF="Llama-3.2-1B-Instruct-Q4_K_M.gguf"; PFPLABEL="llama:llama3_2-1b" ;;
+  granite3_1) GGUF="granite-3.1-1b-a400m-instruct-Q5_K_M.gguf"; PFPLABEL="llama:granite3_1-1b" ;;
+  falcon3) GGUF="Falcon3-1B-Instruct-Q4_K_M.gguf"; PFPLABEL="llama:falcon3-1b" ;;
   *) echo "unknown model: $MODEL" >&2; exit 1 ;;
 esac
 
@@ -46,6 +46,7 @@ echo "START llama-server ..."
   --n-gpu-layers 99 \
   --mlock \
   --port 26001 >/dev/null 2>&1 &
+  # --grammar-file ./evals/grammar.gbnf \
 
 SERVER=$!
 trap 'kill "$SERVER" 2>/dev/null; echo "TERMINATE llama-server OK"' EXIT INT TERM
@@ -58,7 +59,14 @@ done
 echo "START llama-server READY!"
 
 echo "START promptfoo eval ..."
-promptfoo eval --no-cache -j 12 -c "$ROOT/evals/configs/promptfooconfig-$MODEL.yaml"
+mkdir -p "evals/results"
+
+promptfoo eval \
+  --no-cache \
+  -j 6 \
+  -c "$ROOT/evals/promptfooconfig.yaml" \
+  --filter-providers $PFPLABEL \
+  --output "$ROOT/evals/results/$PFPLABEL.json"
 
 echo "TERMINATE promptfoo eval OK"
 
