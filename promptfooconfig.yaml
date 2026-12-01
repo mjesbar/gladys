@@ -7,28 +7,41 @@ env:
   REQUEST_TIMEOUT_MS: 30000
 
 prompts:
-  - file://evals/prompts/prompt.md
+  - id: file://evals/prompts/qwen3_5-0_8b.md
+    label: qwen3_5-0_8b
 
 providers:
   - id: llama
-    config:
-      n_predict: 512
-      temperature: 0.1
-    label: llama:gladys
+    label: llama:qwen3_5-0_8b
+    prompts: [qwen3_5-0_8b]
 
 tests:
-  - file://evals/tests/base.yaml
+  - file://evals/tests/normal.yaml
+  - file://evals/tests/email.yaml
 
 defaultTest:
   assert:
     - type: llm-rubric
       value: |
-        Score if the `Output` is similar and keep the `ASR input` consistency and intent.
-        mode: {{mode}}
-        input: {{input}}
+        Return a JSON object with a score between 0.00 and 1.00.
+
+        FormatMode: {{mode}}
+        ASRInput: {{input}}
+
+        Score how contextually correct is the intend of FormattedOutput to ASRInput. Don't have to be 100% similar, just verify the intend and the context if kept.
+
+        Dequalify if:
+        - Duplicated words.
+        - Duplicated paragraphs.
+        - Contains the text 'FormattedOutput'.
+        - Reports like Word count, or related stats.
+      threshold: 0.80
       provider:
-        id: ollama:chat:gemma4
+        id: ollama:chat:gemma3
         config:
+          temperature: 0.5
+          think: false
+          showThinking: false
           modalities: [text]
 
 scenarios: []
