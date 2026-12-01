@@ -266,7 +266,7 @@ void Core::format_text(const QString& text) {
     paste_text(text);
     return;
   }
-  post(m_llm.url + "/v1/chat/completions",
+  post(m_llm.url + "/completion",
     build_format_request(text, m_config),
     [this, text](const QJsonObject& reply) {
       paste_text(read_format_reply(reply, text, m_config.value("snippets").toMap()));

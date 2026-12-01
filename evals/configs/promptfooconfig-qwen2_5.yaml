@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: |
+  "This test is meant to refine the prompt given to LLM, so that the LLM output is well formatted."
+
+env:
+  LLAMA_BASE_URL: "http://localhost:26001"
+  REQUEST_TIMEOUT_MS: 30000
+
+prompts:
+  - id: file://../prompts/qwen2_5-0_5b.md
+    label: qwen2_5-0_5b
+
+providers:
+  - id: llama
+    label: llama:qwen2_5-0_5b
+    prompts: [qwen2_5-0_5b]
+
+tests:
+  - file://../tests/normal.yaml
+  - file://../tests/email.yaml
+
+defaultTest:
+  assert:
+    - type: llm-rubric
+      value: |
+        Return a JSON object with a score between 0.00 and 1.00.
+
+        FormatMode: {{mode}}
+        ASRInput: {{input}}
+
+        Score how contextually correct is the intend of FormattedOutput to ASRInput. Just verify the intend and the context if kept. Text must be atleast 90% similar.
+      threshold: 0.80
+      provider:
+        id: ollama:chat:gemma3
+        config:
+          temperature: 0.5
+          think: false
+          showThinking: false
+          modalities: [text]
+
+scenarios: []
+extensions: []
+evaluateOptions: {}
+derivedMetrics: []

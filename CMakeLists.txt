@@ -149,6 +149,15 @@ qt_add_qml_module(gladys
     src/qml/windows/StorageError.qml
 )
 
+# Embed the proven LLM eval prompts into the binary
+qt_add_resources(gladys llm_prompts PREFIX "/llm/prompts" BASE evals/prompts FILES
+  evals/prompts/qwen3_5-0_8b.md
+  evals/prompts/qwen2_5-0_5b.md
+  evals/prompts/llama3_2-1b.md
+  evals/prompts/granite3_1-1b.md
+  evals/prompts/falcon3-1b.md
+)
+
 # Embed fonts and icons into the binary
 qt_add_resources(gladys app_resources PREFIX "/" BASE src/assets FILES
   src/assets/fonts/RobotoSlab-Regular.ttf

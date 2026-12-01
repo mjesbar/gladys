@@ -13,7 +13,7 @@ QString llama_server_program();  // llama-server next to the app
 QStringList llama_server_args();  // model, sampling, and --port LLM_PORT
 QProcessEnvironment llama_server_env();
 
-// settings: style, markdown, dictionary. Body for POST /v1/chat/completions.
+// settings: style, dictionary. Body for POST /completion.
 QJsonObject build_format_request(const QString& text, const QVariantMap& settings);
 
 // Formatted text from the chat reply, with snippets applied. Falls back to raw on any failure.

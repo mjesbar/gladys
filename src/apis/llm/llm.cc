@@ -1,10 +1,10 @@
-// LLM - llama-server launch and chat request/reply for transcription formatting. Core spawns and
-// supervises it.
+// LLM - llama-server launch and completion request/reply for transcription formatting. Core spawns
+// and supervises it.
 
 #include "llm.hpp"
 
 #include <QCoreApplication>
-#include <QJsonArray>
+#include <QFileInfo>
 
 #include "../../modules/aimodmgr/aimodmgr.hpp"
 #include "../server.hpp"
@@ -30,11 +30,11 @@ QStringList llama_server_args() {
     "--temperature",
     "0.0",
     "--repeat-penalty",
-    "1.0",
+    "1.05",
     "--repeat-last-n",
-    "32",
+    "128",
     "--presence-penalty",
-    "0.5",
+    "0.0",
     "--reasoning",
     "off",
     "--reasoning-budget",
@@ -60,24 +60,13 @@ static QString apply_snippets(QString text, const QVariantMap& snippets) {
   return text;
 }
 
+// Body for POST /completion: the model's proven eval prompt, raw, with its chat template.
 QJsonObject build_format_request(const QString& text, const QVariantMap& settings) {
-  QJsonObject system;
-  system["role"] = "system";
-  system["content"] = build_system_prompt(settings.value("style").toString(),
-    settings.value("markdown").toBool(),
-    settings.value("dictionary").toMap());
-
-  QJsonObject user;
-  user["role"] = "user";
-  user["content"] =
-    "TASK\nFormat the input according to the instructions & examples above.\n"
-    "input: " +
-    text + "\noutput: ";
+  const QString model_file = QFileInfo(selected_model_path(ModelKind::Llm)).fileName();
 
   QJsonObject json;
-  json["messages"] = QJsonArray({system, user});
-  json["stop"] = QJsonArray({"\ninput:", "\n\n", "\n \n"});
-  json["max_tokens"] = static_cast<int>(text.length() + 10);
+  json["prompt"] = build_prompt(model_file, text, settings.value("style").toString());
+  json["n_predict"] = static_cast<int>(text.length() + 10);
   return json;
 }
 
@@ -85,10 +74,6 @@ QJsonObject build_format_request(const QString& text, const QVariantMap& setting
 // dictation.
 QString read_format_reply(
   const QJsonObject& reply, const QString& raw, const QVariantMap& snippets) {
-  const QJsonArray choices = reply["choices"].toArray();
-  const QString content = choices.isEmpty()
-    ? QString()
-    : choices[0].toObject()["message"].toObject()["content"].toString();
-  const QString result = apply_snippets(content, snippets);
+  const QString result = apply_snippets(reply["content"].toString().trimmed(), snippets);
   return result.isEmpty() ? raw : result;
 }

@@ -3,7 +3,22 @@
 # THIS IS ONLY MEANT FOR LOCAL DEVELOPMENT
 # -----------------------------------------------------------------------------------------------
 
-.PHONY: build-linux build-macos build-windows package-linux package-macos package-windows clean-linux clean-macos clean-windows
+.PHONY: eval-qwen3_5 eval-qwen2_5 eval-llama3_2 eval-granite3_1 eval-falcon3 build-linux build-macos build-windows package-linux package-macos package-windows clean-linux clean-macos clean-windows
+
+eval-qwen3_5:
+	scripts/evals.sh qwen3_5
+
+eval-qwen2_5:
+	scripts/evals.sh qwen2_5
+
+eval-llama3_2:
+	scripts/evals.sh llama3_2
+
+eval-granite3_1:
+	scripts/evals.sh granite3_1
+
+eval-falcon3:
+	scripts/evals.sh falcon3
 
 build-linux:
 	QT_ROOT_DIR=~/gladys/qt-6.8.3/gcc_64 scripts/build.sh --os linux --arch x64 --ma-debug off

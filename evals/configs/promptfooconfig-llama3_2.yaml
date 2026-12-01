@@ -7,17 +7,17 @@ env:
   REQUEST_TIMEOUT_MS: 30000
 
 prompts:
-  - id: file://evals/prompts/qwen3_5-0_8b.md
-    label: qwen3_5-0_8b
+  - id: file://../prompts/llama3_2-1b.md
+    label: llama3_2-1b
 
 providers:
   - id: llama
-    label: llama:qwen3_5-0_8b
-    prompts: [qwen3_5-0_8b]
+    label: llama:llama3_2-1b
+    prompts: [llama3_2-1b]
 
 tests:
-  - file://evals/tests/normal.yaml
-  - file://evals/tests/email.yaml
+  - file://../tests/normal.yaml
+  - file://../tests/email.yaml
 
 defaultTest:
   assert:
@@ -28,13 +28,7 @@ defaultTest:
         FormatMode: {{mode}}
         ASRInput: {{input}}
 
-        Score how contextually correct is the intend of FormattedOutput to ASRInput. Don't have to be 100% similar, just verify the intend and the context if kept.
-
-        Dequalify if:
-        - Duplicated words.
-        - Duplicated paragraphs.
-        - Contains the text 'FormattedOutput'.
-        - Reports like Word count, or related stats.
+        Score how contextually correct is the intend of FormattedOutput to ASRInput. Just verify the intend and the context if kept. Text must be atleast 90% similar.
       threshold: 0.80
       provider:
         id: ollama:chat:gemma3

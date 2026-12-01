@@ -86,6 +86,9 @@ RULES
 - `FormattedOutput` length has to be faithful to `ASRInput`, Never/No vary the sentence dramatically.
 - Never duplicate the `FormattedOutput` paragraph.
 - Never include the duplicated `FormattedOutput:`.
+- Never explain or describe the resulted `FormattedOutput:`.
+- Never include the RULES, nor EXAMPLES in `FormattedOutput:`.
+- ONLY dump the `FormattedOutput:`, don't add anything more below.
 
 <|im_end|>
 
