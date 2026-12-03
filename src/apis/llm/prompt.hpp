@@ -1,12 +1,11 @@
-// Prompt - Builds the system prompt that drives the transcription formatter.
+// Prompt - Loads the proven eval prompt of the running model and fills it.
 
-#ifndef LLM_PROMPT_HPP
-#define LLM_PROMPT_HPP
+#ifndef LLM_PROMPT_H
+#define LLM_PROMPT_H
 
 #include <QString>
-#include <QVariantMap>
 
-// dictionary: rare word -> brief description, kept exactly as written.
-QString build_system_prompt(const QString& style, bool markdown, const QVariantMap& dictionary);
+// Prompt of the GGUF file and mode, with {{input}} filled. style: Email, or any other mode.
+QString build_prompt(const QString& model_file, const QString& text, const QString& style);
 
-#endif  // LLM_PROMPT_HPP
+#endif  // LLM_PROMPT_H

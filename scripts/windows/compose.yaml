@@ -4,7 +4,6 @@ services:
     container_name: windows
     privileged: true
     stop_grace_period: 10s
-    env_file: ../../.env
     environment:
       VERSION: "11"
       CPU_CORES: "4"
@@ -25,6 +24,7 @@ services:
       - "8006:8006"
       - "3389:3389/tcp"
       - "3389:3389/udp"
+      - "2222:22"
     volumes:
       - ${HOME}/windows:/storage
       - ${HOME}/Github/mjesbar/gladys:/shared/gladys

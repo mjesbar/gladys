@@ -4,6 +4,7 @@
 #include "core.hpp"
 
 #include <QCoreApplication>
+#include <QElapsedTimer>
 #include <QFileInfo>
 #include <QJsonDocument>
 #include <QNetworkReply>
@@ -29,7 +30,9 @@ static const int RESTART_DELAY_MS = 1000;
 static const int STOP_TIMEOUT_MS = 6000;
 static const int PROBE_INTERVAL_MS = 250;
 static const int REQUEST_TIMEOUT_MS = 30000;  // a stop includes the transcription
-static const int LLM_TO_COPY_DELAY_MS = 10;
+static const int MIC_TO_ASR_DELAY_MS = 20;
+static const int ASR_TO_LLM_DELAY_MS = 20;
+static const int LLM_TO_COPY_DELAY_MS = 20;
 static const int COPY_TO_PASTE_DELAY_MS = 250;
 
 static QString sibling_binary(const char* name) {
@@ -184,21 +187,27 @@ void Core::reload(ModelKind kind) {
   }
 }
 
-// POST JSON to an API. done gets the reply body, or an empty object on any failure.
-void Core::post(
-  const QString& url, const QJsonObject& body, std::function<void(const QJsonObject&)> done) {
+// POST JSON to an API. Logs "<tag> OK|FAIL <ms>". done gets the reply body, or an empty object on
+// failure.
+void Core::post(const QString& tag,
+  const QString& url,
+  const QJsonObject& body,
+  std::function<void(const QJsonObject&)> done) {
   QNetworkRequest request{QUrl(url)};
   request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
   request.setTransferTimeout(REQUEST_TIMEOUT_MS);
   QNetworkReply* reply =
     m_network.post(request, QJsonDocument(body).toJson(QJsonDocument::Compact));
-  connect(reply, &QNetworkReply::finished, this, [reply, url, done]() {
+  QElapsedTimer timer;
+  timer.start();
+  connect(reply, &QNetworkReply::finished, this, [reply, tag, timer, done]() {
     reply->deleteLater();
     if (reply->error() != QNetworkReply::NoError) {
-      qCWarning(lcMain) << url << "failed:" << reply->errorString();
+      qCWarning(lcMain) << tag << "FAIL" << reply->errorString() << timer.elapsed() << "ms";
       done(QJsonObject());
       return;
     }
+    qCInfo(lcMain) << tag << "OK" << timer.elapsed() << "ms";
     done(QJsonDocument::fromJson(reply->readAll()).object());
   });
 }
@@ -221,14 +230,14 @@ void Core::hotkey_up() {
 
 void Core::start_recording() {
   if (!m_asr.ready) {
-    qCWarning(lcMain) << "gladys-asr not ready";
+    qCWarning(lcMain) << "[asr] start SKIP not ready";
     return;
   }
   m_recording = true;
   emit RECORDING_CHANGED(true);
   const QJsonObject body{
     {"action", "start"}, {"inputSource", m_config.value("inputSource", "default").toString()}};
-  post(m_asr.url + "/transcribe", body, [this](const QJsonObject& reply) {
+  post("[asr] start", m_asr.url + "/transcribe", body, [this](const QJsonObject& reply) {
     if (reply.isEmpty()) {
       m_recording = false;
       emit RECORDING_CHANGED(false);
@@ -240,9 +249,16 @@ void Core::stop_recording() {
   m_recording = false;
   emit RECORDING_CHANGED(false);
   add_pending(1);
-  post(m_asr.url + "/transcribe",
-    QJsonObject{{"action", "stop"}},
-    [this](const QJsonObject& reply) { format_text(reply.value("text").toString()); });
+  QTimer::singleShot(MIC_TO_ASR_DELAY_MS, this, [this]() {
+    post("[asr] stop",
+      m_asr.url + "/transcribe",
+      QJsonObject{{"action", "stop"}},
+      [this](const QJsonObject& reply) {
+        const QString text = reply.value("text").toString();
+        qCInfo(lcMain) << "[asr:out]" << text;
+        QTimer::singleShot(ASR_TO_LLM_DELAY_MS, this, [this, text]() { format_text(text); });
+      });
+  });
 }
 
 void Core::update_config(const QVariantMap& config) {
@@ -259,17 +275,26 @@ void Core::add_pending(int delta) {
 // never lost.
 void Core::format_text(const QString& text) {
   if (text.isEmpty()) {
+    qCWarning(lcMain) << "[asr] stop EMPTY";
     add_pending(-1);
     return;
   }
   if (!m_llm.ready || !m_config.value("llm", true).toBool()) {
+    qCInfo(lcMain) << "[llm] SKIP raw";
     paste_text(text);
     return;
   }
-  post(m_llm.url + "/v1/chat/completions",
+  qCInfo(lcMain) << "[llm:in]" << text;
+  post("[llm]",
+    m_llm.url + "/completion",
     build_format_request(text, m_config),
     [this, text](const QJsonObject& reply) {
-      paste_text(read_format_reply(reply, text, m_config.value("snippets").toMap()));
+      if (reply["content"].toString().trimmed().isEmpty()) {
+        qCWarning(lcMain) << "[llm] EMPTY fallback raw";
+      }
+      const QString result = read_format_reply(reply, text, m_config.value("snippets").toMap());
+      qCInfo(lcMain) << "[llm:out]" << result;
+      paste_text(result);
     });
 }
 
@@ -277,8 +302,10 @@ void Core::format_text(const QString& text) {
 void Core::paste_text(const QString& text) {
   Data::post_transcription(text);
   QTimer::singleShot(LLM_TO_COPY_DELAY_MS, this, [this, text]() {
+    qCInfo(lcMain) << "[clipboard]" << text;
     Paste::copy_to_clipboard(text);
     QTimer::singleShot(COPY_TO_PASTE_DELAY_MS, m_paste, [this, paste = m_paste]() {
+      qCInfo(lcMain) << "[paste] keystroke sent";
       paste->send_paste();
       QMetaObject::invokeMethod(this, [this]() { add_pending(-1); });  // back to the GUI thread
     });

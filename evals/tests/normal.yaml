@@ -1,0 +1,354 @@
+- description: Normal - XS filler agreement
+  vars:
+    mode: "Normal"
+    input: "uh yeah sure"
+
+- description: Normal - XS time question
+  vars:
+    mode: "Normal"
+    input: "wait what the time"
+
+- description: Normal - XS laugh
+  vars:
+    mode: "Normal"
+    input: "that is so funny"
+
+- description: Normal - XS call later
+  vars:
+    mode: "Normal"
+    input: "um call me later"
+
+- description: Normal - XS denial
+  vars:
+    mode: "Normal"
+    input: "no no way"
+
+- description: Normal - XS forgotten item
+  vars:
+    mode: "Normal"
+    input: "oh i forgot milk"
+
+- description: Normal - XS weather
+  vars:
+    mode: "Normal"
+    input: "it is raining again"
+
+- description: Normal - XS greeting
+  vars:
+    mode: "Normal"
+    input: "hey you there"
+
+- description: Normal - XS closing
+  vars:
+    mode: "Normal"
+    input: "okay see you tonight"
+
+- description: Normal - XS repeated agreement
+  vars:
+    mode: "Normal"
+    input: "yes yes that works"
+
+- description: Normal - S repeated words and punctuation
+  vars:
+    mode: "Normal"
+    input: "hey bro did you did you see the game last night it was crazy"
+
+- description: Normal - S keys in car
+  vars:
+    mode: "Normal"
+    input: "i left my keys in the car again this morning"
+
+- description: Normal - S coffee invite
+  vars:
+    mode: "Normal"
+    input: "let us grab coffee at the new place on main street"
+
+- description: Normal - S resend link
+  vars:
+    mode: "Normal"
+    input: "um can you send me that link again i lost it"
+
+- description: Normal - S currency and filler
+  vars:
+    mode: "Normal"
+    input: "that jacket cost like eighty five dollars and it is way too much"
+
+- description: Normal - S shopping list
+  vars:
+    mode: "Normal"
+    input: "we need milk eggs bread and some coffee on the way home"
+
+- description: Normal - S printer repeated article
+  vars:
+    mode: "Normal"
+    input: "the printer on the second floor is is broken again"
+
+- description: Normal - S traffic complaint
+  vars:
+    mode: "Normal"
+    input: "i am so tired of this traffic every single morning"
+
+- description: Normal - S prize excitement
+  vars:
+    mode: "Normal"
+    input: "she won the first prize and i cannot believe it"
+
+- description: Normal - S concert postponed
+  vars:
+    mode: "Normal"
+    input: "okay the concert was canceled or just postponed"
+
+- description: Normal - S umbrella advice
+  vars:
+    mode: "Normal"
+    input: "i think it is going to rain so bring an umbrella"
+
+- description: Normal - S workshop count
+  vars:
+    mode: "Normal"
+    input: "twenty three people signed up for the workshop already"
+
+- description: Normal - S uncertain plans
+  vars:
+    mode: "Normal"
+    input: "i do not know if i can make it tonight um i am tired"
+
+- description: Normal - S dry cleaning with time
+  vars:
+    mode: "Normal"
+    input: "hey can you pick up my dry cleaning on monday around three pm"
+
+- description: Normal - S dictated date
+  vars:
+    mode: "Normal"
+    input: "the deadline moved to march fifteenth twenty twenty seven"
+
+- description: Normal - S emphatic denial
+  vars:
+    mode: "Normal"
+    input: "no no no that is not what i meant at all"
+
+- description: Normal - S hike start time
+  vars:
+    mode: "Normal"
+    input: "uh the weather looks perfect for the hike so let us start early"
+
+- description: Normal - S dropped call
+  vars:
+    mode: "Normal"
+    input: "my phone died in the middle of the call so repeat that please"
+
+- description: Normal - S library hours question
+  vars:
+    mode: "Normal"
+    input: "is it true that the library closes at six on fridays"
+
+- description: Normal - S congratulations
+  vars:
+    mode: "Normal"
+    input: "wow that is amazing congrats on the new job"
+
+- description: Normal - M hardware store story
+  vars:
+    mode: "Normal"
+    input: "so yesterday i went to the hardware store to buy paint for the bedroom and the guy at the counter recommended a primer too which i did not know i needed"
+
+- description: Normal - M restaurant recommendation
+  vars:
+    mode: "Normal"
+    input: "the restaurant on the corner has the best grilled octopus and the blue tiles inside make it feel like lisbon"
+
+- description: Normal - M plant reminder
+  vars:
+    mode: "Normal"
+    input: "i keep forgetting to water the plants on the balcony so i think i need a reminder on my phone every tuesday and friday"
+
+- description: Normal - M quarterly results
+  vars:
+    mode: "Normal"
+    input: "the quarterly results came in higher than expected with revenue up about twelve percent and the team is really happy"
+
+- description: Normal - M bill splitting
+  vars:
+    mode: "Normal"
+    input: "let us split the bill evenly for dinner but i only had the salad and water so i should pay less if that is okay with you"
+
+- description: Normal - M dinner planning
+  vars:
+    mode: "Normal"
+    input: "the kids want pizza tonight but we should cook something healthy so maybe a vegetable stir fry with rice and see if they like it"
+
+- description: Normal - M flight with time and date
+  vars:
+    mode: "Normal"
+    input: "i booked the flight for june eighth at six forty five am and the hotel is near the old town so we can walk"
+
+- description: Normal - M house reminder
+  vars:
+    mode: "Normal"
+    input: "please remember to lock the back door when you leave and turn off the garage lights because the electricity bill was high"
+
+- description: Normal - M budget overrun
+  vars:
+    mode: "Normal"
+    input: "we should talk about the budget before friday because i think we are over by about four hundred dollars and need to cut subscriptions"
+
+- description: Normal - M restaurant indifference
+  vars:
+    mode: "Normal"
+    input: "i honestly do not care where we eat tonight as long as it is not that place with loud music and sticky tables"
+
+- description: Normal - M presentation draft
+  vars:
+    mode: "Normal"
+    input: "okay i finished the first draft but the the charts still need labels and i want to add a slide about the competitors"
+
+- description: Normal - M store hours
+  vars:
+    mode: "Normal"
+    input: "the store opens at nine thirty on weekends and closes at ten pm so we have plenty of time to get the party stuff"
+
+- description: Normal - M missed call
+  vars:
+    mode: "Normal"
+    input: "i was going to call you yesterday but then i got stuck at work until almost midnight so i texted you instead"
+
+- description: Normal - M meeting and code review
+  vars:
+    mode: "Normal"
+    input: "the meeting is at ten am in room four b and the code review is done so please fix the two comments on the login module before merging"
+
+- description: Normal - L plant reminder detailed
+  vars:
+    mode: "Normal"
+    input: "i keep forgetting to water the plants on the balcony and now the basil is basically dead so i think i need to set a reminder on my phone every tuesday and friday"
+
+- description: Normal - L guest preparation
+  vars:
+    mode: "Normal"
+    input: "my brother and his wife are coming to visit next month and they want to stay for about ten days so we need to clean the guest room buy some extra towels and maybe rearrange the closet so they have space for their suitcases"
+
+- description: Normal - L restaurant recall
+  vars:
+    mode: "Normal"
+    input: "do you remember the name of that restaurant we went to in lisbon the one with the blue tiles and the grilled octopus because i really want to go back there with my sister next spring and try their desserts too"
+
+- description: Normal - L sleep article
+  vars:
+    mode: "Normal"
+    input: "i was reading an article about how sleep affects memory and apparently getting less than six hours a night can really hurt your ability to learn new things and remember what you studied the day before"
+
+- description: Normal - L late bus story
+  vars:
+    mode: "Normal"
+    input: "um so the bus was late again this morning so i missed the first half of the meeting and by the time i got in the room they had already assigned all the tasks to people and nobody wanted to repeat the discussion for me"
+
+- description: Normal - L server incident
+  vars:
+    mode: "Normal"
+    input: "the server crashed at around three forty in the morning so the on call engineer restarted it and then checked the database and the logs are now stored in the shared drive for the postmortem we will review them on thursday"
+
+- description: Normal - L delivery complaint
+  vars:
+    mode: "Normal"
+    input: "so basically what happened was the delivery came two days late and the packaging was damaged and when i called the company they said they could not refund us but they offered a small discount on the next order which i did not accept"
+
+- description: Normal - L team schedule
+  vars:
+    mode: "Normal"
+    input: "our team meets every monday at nine thirty am to review the backlog and then we split into small groups to work on the sprint goals and at the end of the week we demo the finished features to the product owner and the stakeholders"
+
+- description: Normal - L grandmother celebration
+  vars:
+    mode: "Normal"
+    input: "my grandmother turned ninety last weekend and we all drove up to her house with a huge cake and a lot of old photos from when she was young and she told stories about her first job at the factory for almost an hour"
+
+- description: Normal - L ambiguous remark
+  vars:
+    mode: "Normal"
+    input: "i keep thinking about what she said yesterday in the hallway and i really am not sure if she meant it as a joke or if she was being serious because her tone changed right after and she did not look at me again"
+
+- description: Normal - L ticket purchase
+  vars:
+    mode: "Normal"
+    input: "please buy two tickets for the seven pm show on saturday the twelfth and make sure we are seated near the front but not too close to the speakers because my sister gets headaches from loud sound and we want a good view"
+
+- description: Normal - L trip reflection
+  vars:
+    mode: "Normal"
+    input: "honestly the best part of the trip was not the museums or the beaches it was just sitting on the balcony every night talking about nothing in particular while the city lights came on one by one and nobody checked the time"
+
+- description: Normal - XL offsite plan
+  vars:
+    mode: "Normal"
+    input: "okay so the whole plan for the offsite is that we start at eight with breakfast in the main hall then the first session covers the roadmap for next year and after lunch we split into three working groups to draft the goals and the budget and then we come back together at four to present our drafts and vote on the final list and finally we all head to the rooftop for dinner and a short celebration for the launch team"
+
+- description: Normal - XL friend catch-up
+  vars:
+    mode: "Normal"
+    input: "hey sorry for the late reply i have been buried in work all week and the project keeps changing every single day because the client keeps adding new requirements so i am basically juggling three fires at once but i finally finished the report and sent it to the manager this morning and he said it looks good so we should celebrate this weekend if you are free maybe the ramen place near your apartment honestly i just need a break"
+
+- description: Normal - XL apartment complaint
+  vars:
+    mode: "Normal"
+    input: "so the landlord still has not fixed the heating in the bedroom and it has been almost three weeks now and every time i call the office they say someone will come by tomorrow but nobody shows up and i am starting to think they are just ignoring us so i was wondering if we should send a formal written complaint with the dates of all the calls and maybe copy the city housing office so they take it seriously"
+
+- description: Normal - XL recipe walkthrough
+  vars:
+    mode: "Normal"
+    input: "okay so for the pasta first you boil the water with a big pinch of salt and while that is heating up you chop the garlic and the onion and sautee them in olive oil until they get soft but not brown then you add the crushed tomatoes and a little sugar and let it simmer for about twenty minutes and when the pasta is done you save a cup of the water before draining it and mix everything together with some basil and parmesan and it should be ready to eat right away"
+
+- description: Normal - XL project status
+  vars:
+    mode: "Normal"
+    input: "quick update on the migration so the database part is done and the api endpoints are about seventy percent ready but the authentication module is blocked because the legal team has not approved the new token policy yet and until that happens we cannot go live on the first of december so i suggest we push the launch to the second week of january and tell the client today before they start planning their marketing campaign around the old date"
+
+- description: Normal - XL weekend story
+  vars:
+    mode: "Normal"
+    input: "so last weekend we went camping up by the lake with the whole group and the weather was perfect during the day but then around ten at night a huge storm rolled in and the tents started leaking and we all ended up crammed into the car with wet sleeping bags and somebody had brought a cooler full of cheese and crackers so that was dinner and honestly it was the best and worst night at the same time"
+
+- description: Normal - XL gym schedule
+  vars:
+    mode: "Normal"
+    input: "i have been trying to get back into the gym for about two months now and the problem is my schedule keeps changing because of the night shifts at the hospital so i tried going in the morning but i kept sleeping through my alarm and then i tried the evening but i was too tired so now i am thinking about switching to a home workout routine with some dumbbells and a yoga mat that i can do whenever i have a free half hour"
+
+- description: Normal - XL kids school email
+  vars:
+    mode: "Normal"
+    input: "the school sent a notice saying the spring concert has been moved from the gym to the auditorium because of the roof repairs and the new date is april twelfth at six thirty pm and the kids need to arrive by six for the costume check and parents are asked to bring snacks for the cast party afterwards but nothing with nuts because of the allergy policy and they also want volunteers for the ticket table so let me know if you can help"
+
+- description: Normal - XL car trouble
+  vars:
+    mode: "Normal"
+    input: "the car started making a weird grinding noise when i brake and it is getting worse every day so i took it to the shop this morning and the mechanic said the brake pads are almost gone and the rotors might need replacing too which would cost around four hundred and fifty dollars but he could not confirm until he takes the wheels off so i told him to go ahead with the pads only for now"
+
+- description: Normal - XL birthday party
+  vars:
+    mode: "Normal"
+    input: "for the birthday party on saturday we need to order the cake from the bakery on fourth street by thursday because they close early on fridays and i also want to get balloons in blue and silver and maybe a small banner that says happy thirtieth to my cousin and we should send the invitations this week so people can plan and i am still not sure whether we should do the barbecue in the backyard or book the room at the community center"
+
+- description: Normal - XL research summary
+  vars:
+    mode: "Normal"
+    input: "the study we read this morning found that people who walked for thirty minutes each day showed a twelve percent improvement in focus scores after six weeks compared to the control group but the sample was only about eighty participants and most of them were university students so the results might not generalize to older adults or people with jobs that involve a lot of physical activity and the authors admit they did not track diet"
+
+- description: Normal - XL travel logistics
+  vars:
+    mode: "Normal"
+    input: "for the trip next month we need to book the train from the central station at seven fifteen am on the twelfth and then transfer at the junction and arrive around noon and the hotel check in is at two pm but we can drop the bags earlier if they have space and we should also reserve a table for dinner on the first night because the restaurant near the square fills up fast and i think we need to exchange some money before we leave"
+
+- description: Normal - XL customer call
+  vars:
+    mode: "Normal"
+    input: "i called the bank this morning because a charge of one hundred and twelve dollars showed up on my card from a store i have never been to and the representative said they would open a fraud case and send me a new card within five business days but i still have to check the statement every day and let them know if anything else looks wrong and they also asked me to confirm my address and the last four digits of my social security number"
+
+- description: Normal - XL workout note
+  vars:
+    mode: "Normal"
+    input: "i finally signed up for the running club that meets every saturday at seven am in the park near the river and the first run is only five kilometers so it is not too hard but the coach said we should bring water and wear something warm because it is still cold in the mornings and afterwards they usually get coffee at the little cafe by the bridge so maybe we can all go together and talk about our training"
+
+- description: Normal - XL leftover story
+  vars:
+    mode: "Normal"
+    input: "so my roommate decided to clean the fridge on sunday and threw out half of the food including the leftover curry that i was saving for lunch and when i asked him about it he just shrugged and said he thought it was old but it was from wednesday which is not even that old and now i am stuck eating cereal for the rest of the week so we need to make a rule about labeling containers with dates"
