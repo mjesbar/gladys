@@ -33,6 +33,7 @@ echo "START llama-server ..."
   -r '\n[' \
   -r '{' \
   -r '\n{' \
+  -r 'NOTE' \
   -r 'GOAL' \
   -r 'EXAMPLES' \
   -r 'RULES' \
