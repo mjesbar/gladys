@@ -20,19 +20,19 @@ prompts:
 
 providers:
   - id: llama
-    label: llama:qwen3_5-0_8b
+    label: llama-qwen3_5-0_8b
     prompts: [qwen3_5-0_8b]
   - id: llama
-    label: llama:qwen2_5-0_5b
+    label: llama-qwen2_5-0_5b
     prompts: [qwen2_5-0_5b]
   - id: llama
-    label: llama:llama3_2-1b
+    label: llama-llama3_2-1b
     prompts: [llama3_2-1b]
   - id: llama
-    label: llama:granite3_1-1b
+    label: llama-granite3_1-1b
     prompts: [granite3_1-1b]
   - id: llama
-    label: llama:falcon3-1b
+    label: llama-falcon3-1b
     prompts: [falcon3-1b]
 
 tests:
