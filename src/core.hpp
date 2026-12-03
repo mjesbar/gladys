@@ -58,8 +58,10 @@ class Core : public QObject {
   void read_stderr(Child& child);  // echoes each line and stores it in logs
   void probe(Child& child);        // GET ready_path
   void check_ready();
-  void post(
-    const QString& url, const QJsonObject& body, std::function<void(const QJsonObject&)> done);
+  void post(const QString& tag,
+    const QString& url,
+    const QJsonObject& body,
+    std::function<void(const QJsonObject&)> done);
   void start_recording();
   void stop_recording();
   void format_text(const QString& text);
