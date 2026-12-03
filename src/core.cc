@@ -29,7 +29,9 @@ static const int RESTART_DELAY_MS = 1000;
 static const int STOP_TIMEOUT_MS = 6000;
 static const int PROBE_INTERVAL_MS = 250;
 static const int REQUEST_TIMEOUT_MS = 30000;  // a stop includes the transcription
-static const int LLM_TO_COPY_DELAY_MS = 10;
+static const int MIC_TO_ASR_DELAY_MS = 20;
+static const int ASR_TO_LLM_DELAY_MS = 20;
+static const int LLM_TO_COPY_DELAY_MS = 20;
 static const int COPY_TO_PASTE_DELAY_MS = 250;
 
 static QString sibling_binary(const char* name) {
@@ -240,9 +242,14 @@ void Core::stop_recording() {
   m_recording = false;
   emit RECORDING_CHANGED(false);
   add_pending(1);
-  post(m_asr.url + "/transcribe",
-    QJsonObject{{"action", "stop"}},
-    [this](const QJsonObject& reply) { format_text(reply.value("text").toString()); });
+  QTimer::singleShot(MIC_TO_ASR_DELAY_MS, this, [this]() {
+    post(m_asr.url + "/transcribe",
+      QJsonObject{{"action", "stop"}},
+      [this](const QJsonObject& reply) {
+        const QString text = reply.value("text").toString();
+        QTimer::singleShot(ASR_TO_LLM_DELAY_MS, this, [this, text]() { format_text(text); });
+      });
+  });
 }
 
 void Core::update_config(const QVariantMap& config) {
