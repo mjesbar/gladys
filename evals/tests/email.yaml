@@ -1,0 +1,239 @@
+- description: Email - XS thanks
+  vars:
+    mode: "Email"
+    input: "thanks jen"
+
+- description: Email - XS reply
+  vars:
+    mode: "Email"
+    input: "got it will do regards tom"
+
+- description: Email - XS greeting
+  vars:
+    mode: "Email"
+    input: "hi all uh see you monday best mia"
+
+- description: Email - XS confirmation
+  vars:
+    mode: "Email"
+    input: "confirmed thanks sam"
+
+- description: Email - XS ping
+  vars:
+    mode: "Email"
+    input: "hi lee are you free today"
+
+- description: Email - S file ready
+  vars:
+    mode: "Email"
+    input: "hi mark quick note the file is ready thanks jen"
+
+- description: Email - S server maintenance
+  vars:
+    mode: "Email"
+    input: "hello team the server maintenance is saturday from one to three am best kevin"
+
+- description: Email - S invoice attached
+  vars:
+    mode: "Email"
+    input: "hi alex uh please find attached the the invoice for october let me know if you have questions regards elena"
+
+- description: Email - S meeting reschedule
+  vars:
+    mode: "Email"
+    input: "hello sarah um i need to reschedule our call to friday at ten thirty am let me know if that works best david"
+
+- description: Email - S thank you interview
+  vars:
+    mode: "Email"
+    input: "dear ms smith thank you so much for your time today i really enjoyed learning about the role best regards juan"
+
+- description: Email - S access request
+  vars:
+    mode: "Email"
+    input: "hi it support uh could you please grant me access to the the staging server my username is perezj thanks"
+
+- description: Email - S sick day
+  vars:
+    mode: "Email"
+    input: "good morning everyone i am not feeling well today so i will be taking a sick day i will check emails tomorrow regards laura"
+
+- description: Email - S deadline reminder
+  vars:
+    mode: "Email"
+    input: "hi all please remember that the the client presentation is due this thursday by five pm let me know if you need help best"
+
+- description: Email - S contract received
+  vars:
+    mode: "Email"
+    input: "hello daniel i have received the signed contract and everything looks good we will start onboarding on monday thank you sofia"
+
+- description: Email - M policy announcement
+  vars:
+    mode: "Email"
+    input: "hello all the new policy on remote work starts next month please read the document in the shared folder and reply with any questions regards admin"
+
+- description: Email - M deadline extension
+  vars:
+    mode: "Email"
+    input: "hello prof lee i wanted to ask whether the assignment deadline could be extended by two days because i am waiting on some data best regards omar"
+
+- description: Email - M wrong package
+  vars:
+    mode: "Email"
+    input: "hi there the the package was delivered to the wrong address could you please check it and send a replacement thanks nina"
+
+- description: Email - M quote with currency
+  vars:
+    mode: "Email"
+    input: "hello ana uh the quote you requested is for eight hundred and fifty dollars including shipping please confirm if you would like to proceed regards mario"
+
+- description: Email - M release delay
+  vars:
+    mode: "Email"
+    input: "hi team the release is pushed to thursday due to a bug in the payment module we are working on a fix and will update you tomorrow morning best lina"
+
+- description: Email - M follow-up after meeting
+  vars:
+    mode: "Email"
+    input: "hi nora thanks for meeting with me yesterday i think the the plan we discussed is solid let us schedule a follow up next tuesday at two pm best ben"
+
+- description: Email - M invoice discrepancy
+  vars:
+    mode: "Email"
+    input: "hello sam uh I think there might be a mistake in the invoice the total seems to be about three hundred dollars higher than the agreed amount please check"
+
+- description: Email - M office closure
+  vars:
+    mode: "Email"
+    input: "good afternoon everyone the office will be closed on monday for the holiday so please plan your deliveries accordingly regards hr team"
+
+- description: Email - M annual report with date
+  vars:
+    mode: "Email"
+    input: "dear all the annual report is now available on the intranet please review the section on operating costs before the board meeting on december second regards finance"
+
+- description: Email - M apology for missed class
+  vars:
+    mode: "Email"
+    input: "dear professor thompson i apologize for missing class on wednesday i was at the hospital with my father i will catch up on the reading regards alex"
+
+- description: Email - L interview decision
+  vars:
+    mode: "Email"
+    input: "hello ms rivera thank you for the interview on tuesday the team enjoyed meeting you and we will get back to you with a decision by the end of next week best"
+
+- description: Email - L landlord repair
+  vars:
+    mode: "Email"
+    input: "dear landlord the the kitchen sink has been leaking for three days and the water is spreading under the cabinet and we already placed a bucket but it is filling up fast could you send someone this week to look at the pipe before the wood gets damaged regards jane"
+
+- description: Email - L supplier chase
+  vars:
+    mode: "Email"
+    input: "dear supplier we have not yet received the shipment from purchase order number one two three four that was promised for the first week of this month and our production line is waiting on those parts so we would appreciate an update on the delivery date and a tracking number if one has been issued regards procurement"
+
+- description: Email - L project kickoff
+  vars:
+    mode: "Email"
+    input: "dear client we are pleased to confirm that your project will begin on march first and the team will reach out with the kickoff agenda the week before to align on goals timelines and the main stakeholders we ask that your team prepares access to the existing documentation and the shared drive so we can start the discovery phase without delays best regards studio"
+
+- description: Email - L holiday schedule
+  vars:
+    mode: "Email"
+    input: "hi all the the holiday schedule is posted on the portal please check your shift times for the twenty fourth and the thirty first and let your manager know about any conflicts before friday because we need to finalize the rota by monday morning and anyone who has not requested time off yet should do it today so we can avoid double bookings thanks hr"
+
+- description: Email - L incident apology
+  vars:
+    mode: "Email"
+    input: "dear customers we sincerely apologize for the service interruption that occurred yesterday between two pm and five thirty pm the outage affected checkout and account access for many users and our engineering team has identified the root cause which was a failed database update we have since restored full service and we are reviewing our deployment process to prevent a repeat sincerely the operations team"
+
+- description: Email - L shipping address
+  vars:
+    mode: "Email"
+    input: "hello again i just wanted to confirm that the shipping address for the order is the the office on main street and not the warehouse on the east side because last time the package went to the wrong place and we lost almost a week of work so please double check the suite number and the floor before the courier leaves tomorrow morning and send me the final label when it is ready thanks rita"
+
+- description: Email - L community meeting
+  vars:
+    mode: "Email"
+    input: "dear members the annual meeting will be held on january tenth at six thirty pm in the community hall on the second floor of the library we will review the budget for the coming year vote on the new board members and discuss the proposed changes to the parking rules so please bring your membership cards and any questions you would like us to address and if you cannot attend you can send a proxy form to the secretary by january eighth sincerely committee"
+
+- description: Email - L project feedback
+  vars:
+    mode: "Email"
+    input: "hi kate I wanted to share the feedback from the review board they liked the layout and the spacing of the new pages but they want the colors to be more consistent across all the slides especially the charts which currently use three different palettes and they also asked us to shorten the executive summary to one page and move the detailed numbers into the appendix so please update the deck and send me a new version by wednesday thanks"
+
+- description: Email - L parking notice
+  vars:
+    mode: "Email"
+    input: "dear colleagues the parking lot on level two will be resurfaced next week starting monday at seven am and the work is expected to take about four days so please use level three or the street parking on the north side during that time and if you have a disability permit or a medical need for a closer spot contact facilities by friday so we can arrange a temporary space for you thank you for your patience facilities team"
+
+- description: Email - L draft review
+  vars:
+    mode: "Email"
+    input: "hi group uh the the second draft is ready for review please leave your comments directly in the document by wednesday evening the main changes are in section three where we rewrote the methodology and in section five where we added the new survey results and i would also appreciate it if someone could double check the figures in the appendix because some of them were copied from the older version and might not match the final dataset cheers"
+
+- description: Email - L conference registration
+  vars:
+    mode: "Email"
+    input: "dear sir the conference registration deadline has been extended to february twenty eighth so you still have time to sign up and the early bird rate of two hundred and forty dollars is still valid until then after that date the price goes up to three hundred and ten dollars and the workshops fill up quickly so i recommend booking the sessions you are interested in as soon as possible regards conference office"
+
+- description: Email - XL quarterly recognition
+  vars:
+    mode: "Email"
+    input: "hello team I want to take a moment to recognize the hard work everyone put into the launch this quarter the the results speak for themselves we exceeded our revenue target by about fifteen percent and the new onboarding flow reduced support tickets by almost a third which is remarkable considering the tight timeline and the number of late nights many of you put in to make it happen please take a break this friday and enjoy the afternoon and thank you all sincerely director"
+
+- description: Email - XL migration update
+  vars:
+    mode: "Email"
+    input: "hi all here is the update on the data migration the first phase finished on schedule on tuesday with about ninety eight percent of the records transferred successfully and the remaining two percent were flagged for manual review because they contain inconsistent date formats and missing customer identifiers the second phase starts next monday and will focus on the attachments which are much larger so we expect it to take around three days and i will send another update when we reach the halfway point best regards dana"
+
+- description: Email - XL vendor negotiation
+  vars:
+    mode: "Email"
+    input: "dear mr patel following our phone call on tuesday I am sending over the revised terms we discussed the annual licence fee has been reduced from forty two thousand dollars to thirty eight thousand five hundred provided the contract is signed before the end of the quarter and the support package includes a dedicated account manager and a four hour response time for critical issues we would also like to add an option for a two year renewal at a fixed rate please review the attached document and let me know if anything needs adjusting before we finalize regards claire"
+
+- description: Email - XL onboarding welcome
+  vars:
+    mode: "Email"
+    input: "hi everyone welcome to the team we are really glad to have you on board this week you will receive your laptop and access cards on monday morning from the front desk and on tuesday we will have a short orientation in the main meeting room at nine thirty am where you will meet the leads of each department and learn how we run our sprints and weekly reviews please bring a valid id for the building badge and feel free to reach out to me or to your buddy if you have any questions during the first few days cheers maya"
+
+- description: Email - XL software outage
+  vars:
+    mode: "Email"
+    input: "dear users we are writing to inform you that the scheduled maintenance on the reporting platform will begin on saturday the fourteenth at eleven pm and is expected to last about six hours during this time the dashboards and exports will be unavailable but all of your data will remain safe and the system will be fully restored by five am on sunday we recommend downloading any reports you need before the maintenance window and we appreciate your patience while we improve the performance of the platform regards the reporting team"
+
+- description: Email - XL refund follow-up
+  vars:
+    mode: "Email"
+    input: "hi support uh this is my third message about the refund for order number nine eight seven six five four which was supposed to be processed two weeks ago the amount is eighty nine dollars and ninety nine cents and the bank statement still shows the original charge with no credit and every time i call the agent says the request is in progress but nobody gives me a date so please escalate this to a supervisor and confirm in writing when the refund will be issued thanks robert"
+
+- description: Email - XL grant application
+  vars:
+    mode: "Email"
+    input: "dear review committee thank you for the opportunity to submit our application for the community grant program our project aims to build three new public reading spaces in the neighborhood libraries over the next eighteen months with a total budget of one hundred and twenty five thousand dollars and we have already secured thirty percent in matching funds from local businesses we are confident that the spaces will serve more than four thousand residents each year and we look forward to your decision sincerely the project team"
+
+- description: Email - XL team outing
+  vars:
+    mode: "Email"
+    input: "hi all uh we are planning the team outing for the end of the month and we are thinking about either the bowling alley downtown on the twenty fourth at six pm or the cooking class on the thirtieth at noon the bowling option costs about twenty five dollars per person including shoes and drinks and the cooking class is around sixty dollars but includes lunch so please reply with your preference by friday and let me know if you have any food allergies so we can plan properly thanks and see you there best regards jordan"
+
+- description: Email - XL medical appointment
+  vars:
+    mode: "Email"
+    input: "hello dr shah I am writing to follow up on my appointment last tuesday where we discussed the results of the blood test and the changes to my medication I have been taking the new dose every morning for about a week now but I have noticed some dizziness in the afternoons and occasional headaches so I wanted to ask whether I should adjust the timing or come in for another check before the next scheduled visit in march thank you for your help in advance kind regards maria"
+
+- description: Email - XL apartment notice
+  vars:
+    mode: "Email"
+    input: "dear residents we would like to inform you that the building elevator will be out of service from monday the sixth through wednesday the eighth for a scheduled inspection and modernization of the control panel the technicians will be working from eight am to five pm each day and the stairs will remain accessible at all times if you need assistance with heavy deliveries or moving items please contact the management office by friday so we can arrange a temporary solution thank you for your understanding management"
+
+- description: Email - XL recruiter outreach
+  vars:
+    mode: "Email"
+    input: "hi priya I came across your profile while looking for senior backend engineers for a fintech company that is building a new payments platform the role is fully remote with a salary range of one hundred and sixty to one hundred and ninety thousand dollars and the team is small enough that you would have a real say in the architecture and the tooling if this sounds interesting I would love to set up a short call this week to share more details and learn about what you are looking for next best regards leo"
+
+- description: Email - XL expense reimbursement
+  vars:
+    mode: "Email"
+    input: "hi finance team uh I am submitting my expense report for the client visit in chicago last month the total comes to nine hundred and forty two dollars and sixty cents which includes the train tickets hotel for two nights and meals for three days I have attached all the receipts and the approval email from my manager and I would appreciate it if the reimbursement could be processed in the next payroll cycle please let me know if anything is missing thanks in advance regards kevin"

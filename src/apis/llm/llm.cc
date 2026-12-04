@@ -1,10 +1,10 @@
-// LLM - llama-server launch and chat request/reply for transcription formatting. Core spawns and
-// supervises it.
+// LLM - llama-server launch and completion request/reply for transcription formatting. Core spawns
+// and supervises it.
 
 #include "llm.hpp"
 
 #include <QCoreApplication>
-#include <QJsonArray>
+#include <QFileInfo>
 
 #include "../../modules/aimodmgr/aimodmgr.hpp"
 #include "../server.hpp"
@@ -16,24 +16,66 @@
 #define LLAMA_SERVER_BINARY "llama-server"
 #endif
 
-static QString llama_dir() {
-  return QCoreApplication::applicationDirPath() + "/llama/llama-b9265";
-}
+static QString llama_dir() { return QCoreApplication::applicationDirPath() + "/llama/llama-b9265"; }
 
 QString llama_server_program() { return llama_dir() + "/" + LLAMA_SERVER_BINARY; }
 
 QStringList llama_server_args() {
-  return QStringList() << "--model" << selected_model_path(ModelKind::Llm) << "--ctx-size" << "4096"
-                       << "--temperature" << "0.7"
-                       << "--top-p" << "0.9"
-                       << "--reasoning" << "off"
-                       << "--reasoning-budget" << "0"
-                       << "--n-gpu-layers" << "16"
-                       << "--flash-attn" << "on"
-                       << "--cache-type-k" << "q4_0"
-                       << "--repeat-penalty" << "1.15"
-                       << "--repeat-last-n" << "16"
-                       << "--port" << QString::number(LLM_PORT);
+  return {"--model",
+    selected_model_path(ModelKind::Llm),
+    "--ctx-size",
+    "2048",
+    "--parallel",
+    "1",
+    "--temperature",
+    "0.0",
+    "--repeat-penalty",
+    "1.05",
+    "--repeat-last-n",
+    "128",
+    "--presence-penalty",
+    "0.0",
+    "--reasoning",
+    "off",
+    "--reasoning-budget",
+    "0",
+    "-r",
+    "`",
+    "-r",
+    "```",
+    "-r",
+    "**",
+    "-r",
+    "[",
+    "-r",
+    "{",
+    "-r",
+    "NOTE",
+    "-r",
+    "GOAL",
+    "-r",
+    "EXAMPLES",
+    "-r",
+    "RULES",
+    "-r",
+    "TASK",
+    "-r",
+    "ASRInput",
+    "-r",
+    "FormatMode",
+    "-r",
+    "FormattedOutput",
+    "-r",
+    "Word Count",
+    "-r",
+    "This format",
+    "-r",
+    "This output",
+    "--n-gpu-layers",
+    "99",
+    "--mlock",
+    "--port",
+    QString::number(LLM_PORT)};
 }
 
 QProcessEnvironment llama_server_env() {
@@ -50,24 +92,13 @@ static QString apply_snippets(QString text, const QVariantMap& snippets) {
   return text;
 }
 
+// Body for POST /completion: the model's proven eval prompt, raw, with its chat template.
 QJsonObject build_format_request(const QString& text, const QVariantMap& settings) {
-  QJsonObject system;
-  system["role"] = "system";
-  system["content"] = build_system_prompt(settings.value("style").toString(),
-    settings.value("markdown").toBool(),
-    settings.value("dictionary").toMap());
-
-  QJsonObject user;
-  user["role"] = "user";
-  user["content"] =
-    "TASK\nFormat the input according to the instructions & examples above.\n"
-    "input: " +
-    text + "\noutput: ";
+  const QString model_file = QFileInfo(selected_model_path(ModelKind::Llm)).fileName();
 
   QJsonObject json;
-  json["messages"] = QJsonArray({system, user});
-  json["stop"] = QJsonArray({"\ninput:", "\n\n", "\n \n"});
-  json["max_tokens"] = static_cast<int>(text.length() + 10);
+  json["prompt"] = build_prompt(model_file, text, settings.value("style").toString());
+  json["n_predict"] = static_cast<int>(text.length() + 10);
   return json;
 }
 
@@ -75,10 +106,6 @@ QJsonObject build_format_request(const QString& text, const QVariantMap& setting
 // dictation.
 QString read_format_reply(
   const QJsonObject& reply, const QString& raw, const QVariantMap& snippets) {
-  const QJsonArray choices = reply["choices"].toArray();
-  const QString content = choices.isEmpty()
-    ? QString()
-    : choices[0].toObject()["message"].toObject()["content"].toString();
-  const QString result = apply_snippets(content, snippets);
+  const QString result = apply_snippets(reply["content"].toString().trimmed(), snippets);
   return result.isEmpty() ? raw : result;
 }
