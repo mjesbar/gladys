@@ -34,6 +34,7 @@ class STT {
 
   const SherpaOnnxOfflineRecognizer* m_recognizer;
   std::vector<float> m_buffer;  // full utterance, decoded once on stop
+  size_t m_dropped_frames = 0;  // frames lost when m_buffer hit MAX_SAMPLES
 };
 
 #endif  // STT_H

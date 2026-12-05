@@ -10,7 +10,7 @@
 #include "../../modules/log/log.hpp"
 
 static const int SAMPLE_RATE = 16000;
-static const size_t MAX_SAMPLES = SAMPLE_RATE * 60;  // 60 s cap per utterance
+static const size_t MAX_SAMPLES = SAMPLE_RATE * 60 * 10;  // 10 min cap; Core auto-stops first
 
 STT::STT() : m_is_context_ready(false), m_is_device_ready(false), m_recognizer(nullptr) {
   memset(&m_context, 0, sizeof(m_context));
@@ -60,13 +60,6 @@ bool STT::init(const std::string& model_dir) {
       config.model_config.transducer.decoder = decoder.c_str();
       config.model_config.transducer.joiner = joiner.c_str();
       config.model_config.model_type = "nemo_transducer";
-      break;
-    case AsrEngine::Whisper:  // multilingual: language detected
-      config.model_config.whisper.encoder = encoder.c_str();
-      config.model_config.whisper.decoder = decoder.c_str();
-      config.model_config.whisper.task = "transcribe";
-      config.model_config.whisper.tail_paddings = -1;
-      config.model_config.model_type = "whisper";
       break;
     case AsrEngine::SenseVoice:
       config.model_config.sense_voice.model = model_file.c_str();
@@ -145,6 +138,7 @@ bool STT::start_recording(const QString& source) {
 
   m_buffer.clear();
   m_buffer.reserve(MAX_SAMPLES);
+  m_dropped_frames = 0;
   if (ma_device_start(&m_device) != MA_SUCCESS) {
     qCCritical(lcStt) << "failed to start capture device";
     return false;
@@ -159,6 +153,9 @@ QString STT::stop_recording() {
   }
   ma_device_stop(&m_device);  // joins the audio callback before we touch m_buffer
   qCInfo(lcStt) << "audio recognition stopped";
+  if (m_dropped_frames > 0) {
+    qCWarning(lcStt) << "buffer full, dropped frames:" << m_dropped_frames;
+  }
   if (m_buffer.empty()) {
     return QString();
   }
@@ -194,4 +191,5 @@ void STT::data_callback(
   for (size_t i = 0; i < kept; ++i) {
     self->m_buffer.push_back(static_cast<float>(pcm[i]) / 32768.0f);
   }
+  self->m_dropped_frames += frameCount - kept;
 }
