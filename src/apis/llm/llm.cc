@@ -24,7 +24,7 @@ QStringList llama_server_args() {
   return {"--model",
     selected_model_path(ModelKind::Llm),
     "--ctx-size",
-    "2048",
+    "8192",
     "--parallel",
     "1",
     "--temperature",

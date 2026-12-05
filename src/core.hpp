@@ -73,6 +73,7 @@ class Core : public QObject {
   Child m_llm;
   QNetworkAccessManager m_network;
   QTimer m_probe_timer;
+  QTimer m_recording_limit;  // auto-stops a recording at MAX_RECORDING_MS
   QVariantMap m_config;
   int m_pending = 0;
   bool m_recording = false;

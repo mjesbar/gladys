@@ -1,4 +1,4 @@
-// Tray - System tray icon with Settings and Quit menu (QSystemTrayIcon).
+// Tray - System tray icon with Settings, File transcription and Quit menu (QSystemTrayIcon).
 
 #ifndef UI_TRAY_HPP
 #define UI_TRAY_HPP
@@ -18,6 +18,7 @@ class Tray : public QObject {
 
  signals:
   void SETTINGS_REQUESTED();
+  void FILE_TRANSCRIPTION_REQUESTED();
 
  private:
   QSystemTrayIcon* m_icon;
