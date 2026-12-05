@@ -25,6 +25,7 @@
 #include "modules/settings/setting.hpp"
 #include "modules/ui/history.hpp"
 #include "modules/ui/osshadow.hpp"
+#include "modules/ui/onboarding.hpp"
 #include "modules/ui/overlay.hpp"
 #include "modules/ui/settings.hpp"
 #include "modules/ui/tray.hpp"
@@ -187,6 +188,7 @@ int main(int argc, char* argv[]) {
   HistoryBridge history_bridge;
   ModelsBridge models_bridge;
   OverlayBridge overlay_bridge;
+  OnboardingBridge onboarding_bridge(data);
   QQmlApplicationEngine engine;
   engine.rootContext()->setContextProperty("waves", &waves);
   engine.rootContext()->setContextProperty("sfx", &sfx);
@@ -194,6 +196,7 @@ int main(int argc, char* argv[]) {
   engine.rootContext()->setContextProperty("historyBridge", &history_bridge);
   engine.rootContext()->setContextProperty("modelsBridge", &models_bridge);
   engine.rootContext()->setContextProperty("overlayBridge", &overlay_bridge);
+  engine.rootContext()->setContextProperty("onboardingBridge", &onboarding_bridge);
 
   // Storage opens before settings load. A failure raises the popup; the app keeps running on
   // defaults. The popup is loaded before the splash, so rootObjects().last() is the splash after

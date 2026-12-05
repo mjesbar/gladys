@@ -45,6 +45,9 @@ static const char* const SCHEMA[] = {
   "overlay_size TEXT NOT NULL, screen TEXT NOT NULL)",
   "INSERT OR IGNORE INTO appearance (id, position, overlay_size, screen) VALUES (1, 'down', "
   "'Basic', 'Primary')",
+  "CREATE TABLE IF NOT EXISTS onboarding (id INTEGER PRIMARY KEY CHECK (id = 1), "
+  "tip_shown_count INTEGER NOT NULL)",
+  "INSERT OR IGNORE INTO onboarding (id, tip_shown_count) VALUES (1, 0)",
 };
 
 static std::atomic<Data*> g_instance{nullptr};
@@ -288,6 +291,19 @@ bool Data::update_appearance(
   QSqlQuery q = query("appearance",
     "UPDATE appearance SET position = ?, overlay_size = ?, screen = ? WHERE id = 1",
     {position, overlay_size, screen});
+  return q.isActive() && q.numRowsAffected() > 0;
+}
+
+// onboarding: the single row (id 1), seeded by the schema
+
+int Data::read_tip_shown_count() {
+  QSqlQuery q = query("onboarding", "SELECT tip_shown_count FROM onboarding WHERE id = 1");
+  return q.next() ? q.value(0).toInt() : -1;
+}
+
+bool Data::increment_tip_shown_count() {
+  QSqlQuery q =
+    query("onboarding", "UPDATE onboarding SET tip_shown_count = tip_shown_count + 1 WHERE id = 1");
   return q.isActive() && q.numRowsAffected() > 0;
 }
 

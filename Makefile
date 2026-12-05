@@ -3,7 +3,7 @@
 # THIS IS ONLY MEANT FOR LOCAL DEVELOPMENT
 # -----------------------------------------------------------------------------------------------
 
-.PHONY: eval-qwen3_5 eval-qwen2_5 eval-llama3_2 eval-granite3_1 eval-falcon3 build-linux build-macos build-windows package-linux package-macos package-windows clean-linux clean-macos clean-windows
+.PHONY: eval-qwen3_5 eval-qwen2_5 eval-llama3_2 eval-granite3_1 eval-falcon3 build-linux build-macos build-windows package-linux package-macos package-windows clean-linux clean-macos clean-windows db
 
 eval-qwen3_5:
 	scripts/evals.sh qwen3_5
@@ -54,3 +54,9 @@ clean-macos:
 clean-windows:
 	sshpass -p "change-me" \
 	ssh -t Docker@localhost -p 2222 'powershell -NoProfile -Command "Remove-Item -Recurse -Force C:\Users\Docker\gladys\build -ErrorAction SilentlyContinue; Remove-Item -Recurse -Force C:\Users\Docker\gladys\dist -ErrorAction SilentlyContinue; Remove-Item -Recurse -Force C:\Users\Docker\gladys\release -ErrorAction SilentlyContinue"'
+
+db-up:
+	scripts/db.sh
+
+db-down:
+	docker container rm -f gladys-db
