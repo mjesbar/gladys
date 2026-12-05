@@ -1,4 +1,4 @@
-// FormatModes - Format > Modes: output style and markdown mode, saved on change.
+// FormatModes - Format > Modes: output style, saved on change.
 
 pragma ComponentBehavior: Bound
 
@@ -11,7 +11,6 @@ Section {
     divided: false
 
     function load(s) {
-        markdownCombo.currentIndex = s.markdown ? 0 : 1;
         styleCombo.currentIndex = Math.max(0, styleCombo.find(s.style));
     }
 
@@ -36,30 +35,6 @@ Section {
             model: settingsBridge.styles
             onActivated: settingsBridge.apply({
                 style: currentText
-            })
-        }
-    }
-    Row {
-        id: markdownRow
-
-        width: parent.width
-        spacing: 12
-
-        Ui.Text {
-            id: markdownLabel
-
-            width: 80
-            height: 40
-            text: qsTr("Markdown")
-            verticalAlignment: Text.AlignVCenter
-        }
-        Ui.Select {
-            id: markdownCombo
-
-            width: markdownRow.width - markdownLabel.width - markdownRow.spacing
-            model: [qsTr("Yes"), qsTr("No")]
-            onActivated: settingsBridge.apply({
-                markdown: currentIndex === 0
             })
         }
     }
