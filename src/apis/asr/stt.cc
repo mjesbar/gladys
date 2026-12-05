@@ -10,7 +10,8 @@
 #include "../../modules/log/log.hpp"
 
 static const int SAMPLE_RATE = 16000;
-static const size_t MAX_SAMPLES = SAMPLE_RATE * 60;  // 60 s cap per utterance
+static const size_t MAX_SAMPLES = SAMPLE_RATE * 60 * 10;  // 10 min cap; Core auto-stops first
+static const ma_uint64 CHUNK_FRAMES = SAMPLE_RATE * 30;   // file transcription: 30 s chunks
 
 STT::STT() : m_is_context_ready(false), m_is_device_ready(false), m_recognizer(nullptr) {
   memset(&m_context, 0, sizeof(m_context));
@@ -19,6 +20,7 @@ STT::STT() : m_is_context_ready(false), m_is_device_ready(false), m_recognizer(n
 
 STT::~STT() {
   qCInfo(lcStt) << "stopped";
+  close_file();
   if (m_is_device_ready) {
     ma_device_uninit(&m_device);
   }
@@ -60,13 +62,6 @@ bool STT::init(const std::string& model_dir) {
       config.model_config.transducer.decoder = decoder.c_str();
       config.model_config.transducer.joiner = joiner.c_str();
       config.model_config.model_type = "nemo_transducer";
-      break;
-    case AsrEngine::Whisper:  // multilingual: language detected
-      config.model_config.whisper.encoder = encoder.c_str();
-      config.model_config.whisper.decoder = decoder.c_str();
-      config.model_config.whisper.task = "transcribe";
-      config.model_config.whisper.tail_paddings = -1;
-      config.model_config.model_type = "whisper";
       break;
     case AsrEngine::SenseVoice:
       config.model_config.sense_voice.model = model_file.c_str();
@@ -145,6 +140,7 @@ bool STT::start_recording(const QString& source) {
 
   m_buffer.clear();
   m_buffer.reserve(MAX_SAMPLES);
+  m_dropped_frames = 0;
   if (ma_device_start(&m_device) != MA_SUCCESS) {
     qCCritical(lcStt) << "failed to start capture device";
     return false;
@@ -159,18 +155,102 @@ QString STT::stop_recording() {
   }
   ma_device_stop(&m_device);  // joins the audio callback before we touch m_buffer
   qCInfo(lcStt) << "audio recognition stopped";
-  if (m_buffer.empty()) {
-    return QString();
+  if (m_dropped_frames > 0) {
+    qCWarning(lcStt) << "buffer full, dropped frames:" << m_dropped_frames;
+  }
+  const QString text = transcribe(m_buffer.data(), m_buffer.size());
+  m_buffer.clear();
+  return text;
+}
+
+// Opens a file decoded to 16 kHz mono float. Its duration is counted by one full read, since
+// Vorbis has no length. Refused while the microphone records.
+std::optional<FileInfo> STT::open_file(const QString& path) {
+  close_file();
+  if (m_is_device_ready && ma_device_is_started(&m_device)) {
+    qCWarning(lcStt) << "file refused while recording";
+    return std::nullopt;
   }
 
+  const ma_decoder_config config = ma_decoder_config_init(ma_format_f32, 1, SAMPLE_RATE);
+#ifdef _WIN32
+  const ma_result opened =
+    ma_decoder_init_file_w(path.toStdWString().c_str(), &config, &m_file);
+#else
+  const ma_result opened = ma_decoder_init_file(path.toUtf8().constData(), &config, &m_file);
+#endif
+  if (opened != MA_SUCCESS) {
+    qCCritical(lcStt) << "cannot decode file:" << path;
+    return std::nullopt;
+  }
+
+  std::vector<float> scratch(SAMPLE_RATE);
+  ma_uint64 frames = 0;
+  for (;;) {
+    ma_uint64 read = 0;
+    const ma_result result =
+      ma_decoder_read_pcm_frames(&m_file, scratch.data(), SAMPLE_RATE, &read);
+    if (result != MA_SUCCESS && result != MA_AT_END) {
+      qCCritical(lcStt) << "failed to read file:" << path;
+      ma_decoder_uninit(&m_file);
+      return std::nullopt;
+    }
+    frames += read;
+    if (read == 0) {
+      break;
+    }
+  }
+  if (frames == 0) {
+    qCCritical(lcStt) << "file has no audio:" << path;
+    ma_decoder_uninit(&m_file);
+    return std::nullopt;
+  }
+
+  m_is_file_open = true;
+  m_file_chunks = static_cast<int>((frames + CHUNK_FRAMES - 1) / CHUNK_FRAMES);
+  qCInfo(lcStt) << "file opened:" << path << m_file_chunks << "chunks";
+  return FileInfo{static_cast<qint64>(frames * 1000 / SAMPLE_RATE), m_file_chunks};
+}
+
+// Seeks to chunk index, then transcribes up to 30 s of it. Silent chunks give "".
+bool STT::read_file_chunk(int index, QString& text) {
+  if (!m_is_file_open || index < 0 || index >= m_file_chunks) {
+    return false;
+  }
+  if (ma_decoder_seek_to_pcm_frame(&m_file, static_cast<ma_uint64>(index) * CHUNK_FRAMES) !=
+      MA_SUCCESS) {
+    return false;
+  }
+  std::vector<float> samples(CHUNK_FRAMES);
+  ma_uint64 read = 0;
+  const ma_result result =
+    ma_decoder_read_pcm_frames(&m_file, samples.data(), CHUNK_FRAMES, &read);
+  if (result != MA_SUCCESS && result != MA_AT_END) {
+    return false;
+  }
+  text = transcribe(samples.data(), static_cast<size_t>(read));
+  return true;
+}
+
+void STT::close_file() {
+  if (m_is_file_open) {
+    ma_decoder_uninit(&m_file);
+    m_is_file_open = false;
+    m_file_chunks = 0;
+  }
+}
+
+// Runs the recognizer on 16 kHz samples. "" when empty or silent.
+QString STT::transcribe(const float* samples, size_t count) {
+  if (count == 0) {
+    return QString();
+  }
   const SherpaOnnxOfflineStream* stream = SherpaOnnxCreateOfflineStream(m_recognizer);
   if (!stream) {
     qCCritical(lcStt) << "failed to create stream";
-    m_buffer.clear();
     return QString();
   }
-  SherpaOnnxAcceptWaveformOffline(
-    stream, SAMPLE_RATE, m_buffer.data(), static_cast<int32_t>(m_buffer.size()));
+  SherpaOnnxAcceptWaveformOffline(stream, SAMPLE_RATE, samples, static_cast<int32_t>(count));
   SherpaOnnxDecodeOfflineStream(m_recognizer, stream);
   const SherpaOnnxOfflineRecognizerResult* result = SherpaOnnxGetOfflineStreamResult(stream);
   QString text = result ? QString::fromUtf8(result->text).trimmed() : QString();
@@ -179,7 +259,6 @@ QString STT::stop_recording() {
   }
   SherpaOnnxDestroyOfflineRecognizerResult(result);
   SherpaOnnxDestroyOfflineStream(stream);
-  m_buffer.clear();
   return text;
 }
 
@@ -194,4 +273,5 @@ void STT::data_callback(
   for (size_t i = 0; i < kept; ++i) {
     self->m_buffer.push_back(static_cast<float>(pcm[i]) / 32768.0f);
   }
+  self->m_dropped_frames += frameCount - kept;
 }

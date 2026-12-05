@@ -8,13 +8,13 @@
 #include <map>
 
 enum class ModelKind { Llm, Asr };
-enum class AsrEngine { Transducer, Whisper, SenseVoice };
+enum class AsrEngine { Transducer, SenseVoice };
 
 struct AsrFiles {  // file names inside the ASR folder; unused ones stay empty
   AsrEngine engine;
   QString tokens;
-  QString encoder;  // transducer, whisper
-  QString decoder;  // transducer, whisper
+  QString encoder;  // transducer
+  QString decoder;  // transducer
   QString joiner;   // transducer
   QString model;    // sense voice
 };
@@ -72,18 +72,6 @@ inline const std::map<QString, Model> ASR_CATALOG = {
         "encoder.int8.onnx",
         "decoder.int8.onnx",
         "joiner.int8.onnx",
-        ""}}},
-  {"sherpa-onnx-whisper-medium",
-    {"Whisper Medium",
-      "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/"
-      "sherpa-onnx-whisper-medium.tar.bz2",
-      "614b1172557049069d846c29d9399640bce83a4dd6c580decebd9ce2a4f32c33",
-      false,
-      {AsrEngine::Whisper,
-        "medium-tokens.txt",
-        "medium-encoder.int8.onnx",
-        "medium-decoder.int8.onnx",
-        "",
         ""}}},
   {"sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17",
     {"SenseVoice Yue 2024-07-17 int8",

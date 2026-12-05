@@ -30,6 +30,7 @@ static const int RESTART_DELAY_MS = 1000;
 static const int STOP_TIMEOUT_MS = 6000;
 static const int PROBE_INTERVAL_MS = 250;
 static const int REQUEST_TIMEOUT_MS = 30000;  // a stop includes the transcription
+static const int MAX_RECORDING_MS = 10 * 60 * 1000;  // matches the STT buffer cap
 static const int MIC_TO_ASR_DELAY_MS = 20;
 static const int ASR_TO_LLM_DELAY_MS = 20;
 static const int LLM_TO_COPY_DELAY_MS = 20;
@@ -64,6 +65,10 @@ Core::Core(const QString& model_dir, Paste* paste, QObject* parent)
     });
     connect(&child->process, &QProcess::finished, this, [this, child]() { on_exit(*child); });
   }
+
+  m_recording_limit.setSingleShot(true);
+  m_recording_limit.setInterval(MAX_RECORDING_MS);
+  connect(&m_recording_limit, &QTimer::timeout, this, &Core::stop_recording);
 
   m_probe_timer.setInterval(PROBE_INTERVAL_MS);
   connect(&m_probe_timer, &QTimer::timeout, this, [this]() {
@@ -235,10 +240,12 @@ void Core::start_recording() {
   }
   m_recording = true;
   emit RECORDING_CHANGED(true);
+  m_recording_limit.start();
   const QJsonObject body{
     {"action", "start"}, {"inputSource", m_config.value("inputSource", "default").toString()}};
   post("[asr] start", m_asr.url + "/transcribe", body, [this](const QJsonObject& reply) {
     if (reply.isEmpty()) {
+      m_recording_limit.stop();
       m_recording = false;
       emit RECORDING_CHANGED(false);
     }
@@ -246,6 +253,7 @@ void Core::start_recording() {
 }
 
 void Core::stop_recording() {
+  m_recording_limit.stop();
   m_recording = false;
   emit RECORDING_CHANGED(false);
   add_pending(1);
