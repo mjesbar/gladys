@@ -23,6 +23,7 @@
 #include "modules/keytoggle/toggle.hpp"
 #include "modules/log/log.hpp"
 #include "modules/settings/setting.hpp"
+#include "modules/transcription/file.hpp"
 #include "modules/ui/history.hpp"
 #include "modules/ui/osshadow.hpp"
 #include "modules/ui/onboarding.hpp"
@@ -189,6 +190,7 @@ int main(int argc, char* argv[]) {
   ModelsBridge models_bridge;
   OverlayBridge overlay_bridge;
   OnboardingBridge onboarding_bridge(data);
+  FileTranscriber file_transcriber;
   QQmlApplicationEngine engine;
   engine.rootContext()->setContextProperty("waves", &waves);
   engine.rootContext()->setContextProperty("sfx", &sfx);
@@ -197,6 +199,7 @@ int main(int argc, char* argv[]) {
   engine.rootContext()->setContextProperty("modelsBridge", &models_bridge);
   engine.rootContext()->setContextProperty("overlayBridge", &overlay_bridge);
   engine.rootContext()->setContextProperty("onboardingBridge", &onboarding_bridge);
+  engine.rootContext()->setContextProperty("fileTranscriber", &file_transcriber);
 
   // Storage opens before settings load. A failure raises the popup; the app keeps running on
   // defaults. The popup is loaded before the splash, so rootObjects().last() is the splash after
@@ -247,7 +250,12 @@ int main(int argc, char* argv[]) {
   QObject::connect(setting, &Setting::SETTINGS_CHANGED, data, [data](const QVariantMap& s) {
     data->set_toggles(s.value("storeTranscriptions").toBool(), s.value("storeLogs").toBool());
   });
-  QObject::connect(toggle, &Toggle::KEY_PRESSED, &core, &Core::hotkey_down);
+  // Dictation is locked while a file job uses gladys-asr.
+  QObject::connect(toggle, &Toggle::KEY_PRESSED, &core, [&core, &file_transcriber]() {
+    if (!file_transcriber.busy()) {
+      core.hotkey_down();
+    }
+  });
   QObject::connect(toggle, &Toggle::KEY_RELEASED, &core, &Core::hotkey_up);
   // Runs on the GUI thread: the macOS hotkey loop does not process queued Qt events.
   QObject::connect(setting, &Setting::SETTINGS_CHANGED, &app, [toggle](const QVariantMap& s) {
@@ -312,10 +320,21 @@ int main(int argc, char* argv[]) {
 #endif
 
   // Created after the overlay so the tray never appears during splash.
+  engine.loadFromModule("Gladys", "FileTranscription");
+  auto* file_window = qobject_cast<QWindow*>(engine.rootObjects().last());
+  if (!file_window) {
+    qCCritical(lcMain) << "file transcription root is not a window";
+    return 1;
+  }
   Tray* tray = new Tray(&app);
   QObject::connect(tray, &Tray::SETTINGS_REQUESTED, overlay, [overlay]() {
     QMetaObject::invokeMethod(overlay, "openSettings");
   });
+  QObject::connect(tray, &Tray::FILE_TRANSCRIPTION_REQUESTED, file_window,
+    [file_window, overlay_window]() {
+      file_window->setScreen(overlay_window->screen());  // same screen as the overlay
+      QMetaObject::invokeMethod(file_window, "open");
+    });
 
   QObject::connect(
     &core, &Core::RECORDING_CHANGED, &app, [overlay, overlay_window](bool recording) {
