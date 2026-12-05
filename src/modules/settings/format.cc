@@ -1,4 +1,4 @@
-// Format Menu - Style, markdown mode, dictionary and snippets.
+// Format Menu - Style, dictionary and snippets.
 
 #include "format.hpp"
 
@@ -22,12 +22,11 @@ static QMap<QString, QString> to_pairs(const QVariantMap& map) {
   return pairs;
 }
 
-QStringList Format::available_styles() { return {"Casual", "Formal", "Email"}; }
+QStringList Format::available_styles() { return {"Normal", "Email"}; }
 
 QVariantMap Format::to_map() const {
   return {
     {"style", m_style},
-    {"markdown", m_markdown_mode},
     {"llm", m_llm},
     {"dictionary", to_variant(m_dictionary)},
     {"snippets", to_variant(m_snippets)},
@@ -44,9 +43,6 @@ void Format::from_map(const QVariantMap& values) {
   }
   if (values.contains("snippets")) {
     m_snippets = to_pairs(values.value("snippets").toMap());
-  }
-  if (values.contains("markdown")) {
-    m_markdown_mode = values.value("markdown").toBool();
   }
   if (values.contains("llm")) {
     m_llm = values.value("llm").toBool();

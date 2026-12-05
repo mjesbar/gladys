@@ -72,6 +72,10 @@ class Data : public QObject {
   bool update_appearance(
     const QString& position, const QString& overlay_size, const QString& screen);
 
+  // onboarding: single row, keyed by id 1
+  int read_tip_shown_count();  // -1 when the read fails
+  bool increment_tip_shown_count();
+
  signals:
   void STORAGE_FAILED(const QString& what);  // raised once per table per session
   void TRANSCRIPTION_STORED();               // a history row was inserted

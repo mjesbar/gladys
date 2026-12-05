@@ -84,4 +84,18 @@ Window {
         active: false
         source: "Settings.qml"
     }
+
+    Component {
+        id: tipWindow
+
+        Tip {
+            host: overlay
+            area: Qt.rect(Screen.virtualX, Screen.virtualY, Screen.width, Screen.height)
+        }
+    }
+
+    Loader {
+        active: onboardingBridge.tip_pending()
+        sourceComponent: tipWindow
+    }
 }

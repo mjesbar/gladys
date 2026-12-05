@@ -101,7 +101,7 @@ curl -fsSL https://gladys.mjesbar.dev/macos/install.sh \| sh -s -- --uninstall
 | 100% local          | No remote API calls, no data leaves your machine |
 | Paste everywhere    | Text is copied and pasted into the focused input |
 | Dictionary/Snippets | Word replacements applied during formatting      |
-| Style options       | Markdown mode, allow accents, allow punctuation  |
+| Style options       | Normal, Email, allow accents, allow punctuation  |
 
 ---
 
