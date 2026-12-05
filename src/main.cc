@@ -320,7 +320,12 @@ int main(int argc, char* argv[]) {
 #endif
 
   // Created after the overlay so the tray never appears during splash.
+  const qsizetype roots_before = engine.rootObjects().size();
   engine.loadFromModule("Gladys", "FileTranscription");
+  if (engine.rootObjects().size() == roots_before) {
+    qCCritical(lcMain) << "failed to load file transcription window";
+    return 1;
+  }
   auto* file_window = qobject_cast<QWindow*>(engine.rootObjects().last());
   if (!file_window) {
     qCCritical(lcMain) << "file transcription root is not a window";

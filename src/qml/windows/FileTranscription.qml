@@ -1,10 +1,12 @@
 // FileTranscription - Frameless window on the overlay screen: 80% height, 40% width, right edge with
-// a 16 px margin, vertically centered. Picks an audio file and transcribes it.
+// a 16 px margin, vertically centered. Picks an audio file, transcribes it chunk by chunk and shows
+// each formatted chunk as it lands.
 
 pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Window
+import QtQuick.Controls.Basic
 import ".."
 import "../components/ui" as Ui
 
@@ -44,6 +46,22 @@ Window {
         return (h > 0 ? h + ":" + pad(m) : m) + ":" + pad(total % 60);
     }
 
+    Connections {
+        target: fileTranscriber
+
+        function onTranscriptReset() {
+            chunks.clear();
+        }
+        function onChunkDone(text) {
+            chunks.append({ chunk: text });
+            transcript.positionViewAtEnd();
+        }
+    }
+
+    ListModel {
+        id: chunks
+    }
+
     Rectangle {
         anchors.fill: parent
         radius: Theme.radiusLg
@@ -59,6 +77,8 @@ Window {
     }
 
     Column {
+        id: header
+
         anchors.top: titleBar.bottom
         anchors.left: parent.left
         anchors.right: parent.right
@@ -71,36 +91,55 @@ Window {
             onClicked: fileTranscriber.pick()
         }
 
-        Column {
+        // Name and details on the left; the transcribe button on the right, doubled in size.
+        Item {
             width: parent.width
-            spacing: Theme.spacingXs
+            height: transcribe.height
 
-            Ui.Text {
-                visible: !win.loaded
-                muted: true
-                text: qsTr("No file selected")
-            }
-            Ui.Text {
-                visible: win.loaded
-                text: win.file.name
-            }
-            Ui.Text {
-                visible: win.loaded
-                muted: true
-                text: qsTr("Size: %1").arg(win.formatSize(win.file.size))
-            }
-            Ui.Text {
-                visible: win.loaded
-                muted: true
-                text: qsTr("Duration: %1").arg(win.formatDuration(win.file.durationMs))
-            }
-        }
+            Column {
+                anchors.left: parent.left
+                anchors.right: transcribe.left
+                anchors.rightMargin: Theme.spacingLg
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: Theme.spacingXs
 
-        Ui.Button {
-            variant: "icon"
-            iconSource: "qrc:/icons/file-pen-line.svg"
-            enabled: win.loaded && !win.file.busy
-            onClicked: fileTranscriber.start()
+                Ui.Text {
+                    visible: !win.loaded
+                    muted: true
+                    text: qsTr("No file selected")
+                }
+                Ui.Text {
+                    visible: win.loaded
+                    text: win.file.name
+                }
+                Ui.Text {
+                    visible: win.loaded
+                    muted: true
+                    text: qsTr("Size: %1").arg(win.formatSize(win.file.size))
+                }
+                Ui.Text {
+                    visible: win.loaded
+                    muted: true
+                    text: qsTr("Duration: %1").arg(win.formatDuration(win.file.durationMs))
+                }
+            }
+
+            Item {
+                id: transcribe
+
+                anchors.right: parent.right
+                width: 80
+                height: 80
+
+                Ui.Button {
+                    variant: "icon"
+                    iconSource: "qrc:/icons/file-pen-line.svg"
+                    enabled: win.loaded && !win.file.busy
+                    onClicked: fileTranscriber.start()
+                    scale: 2
+                    transformOrigin: Item.TopLeft
+                }
+            }
         }
 
         Column {
@@ -146,5 +185,81 @@ Window {
             color: Theme.danger
             text: win.file.error
         }
+    }
+
+    // Formatted chunks, appended in order. Each one rises in on append, 250 ms at most.
+    ListView {
+        id: transcript
+
+        anchors.top: header.bottom
+        anchors.topMargin: Theme.spacingLg
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: Theme.spacingXxl
+        anchors.left: parent.left
+        anchors.leftMargin: Theme.spacingXxl
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.spacingXxl
+        clip: true
+        model: chunks
+        boundsBehavior: Flickable.StopAtBounds
+
+        ScrollBar.vertical: ScrollBar {}
+
+        delegate: Item {
+            id: row
+
+            required property string chunk
+
+            width: ListView.view.width
+            height: label.implicitHeight
+            opacity: 0
+            scale: 0.98
+            transform: Translate {
+                id: rise
+
+                y: 12
+            }
+            Component.onCompleted: enter.start()
+
+            ParallelAnimation {
+                id: enter
+
+                NumberAnimation {
+                    target: row
+                    property: "opacity"
+                    to: 1
+                    duration: 250
+                }
+                NumberAnimation {
+                    target: row
+                    property: "scale"
+                    to: 1
+                    duration: 250
+                }
+                NumberAnimation {
+                    target: rise
+                    property: "y"
+                    to: 0
+                    duration: 250
+                }
+            }
+
+            Ui.Text {
+                id: label
+
+                width: parent.width
+                text: row.chunk
+            }
+        }
+    }
+
+    // Window hairline: same 1px border as the Settings window.
+    Rectangle {
+        anchors.fill: parent
+        radius: Theme.radiusLg
+        color: "transparent"
+        border.color: Theme.border
+        border.width: 1
+        z: 2
     }
 }

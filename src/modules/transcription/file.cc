@@ -1,4 +1,4 @@
-// File Transcription - Transcribes an audio file in 10 min chunks: ASR, then LLM per chunk, joined
+// File Transcription - Transcribes an audio file in 30 s chunks: ASR, then LLM per chunk, joined
 // into <name>-gladys-transcription.txt. Exposed to the File Transcription window.
 
 #include "file.hpp"
@@ -55,7 +55,8 @@ void FileTranscriber::open(const QString& path) {
   m_error.clear();
   m_output.clear();
   m_path.clear();
-  emit STATE_CHANGED();
+  emit transcriptReset();
+  emit stateChanged();
   const QJsonObject body{{"action", "file_open"}, {"path", path}};
   post(api_url(ASR_PORT, "/file"), body, [this, path](const QJsonObject& reply) {
     m_busy = false;
@@ -69,7 +70,7 @@ void FileTranscriber::open(const QString& path) {
       m_done = 0;
       m_parts.clear();
     }
-    emit STATE_CHANGED();
+    emit stateChanged();
   });
 }
 
@@ -83,7 +84,8 @@ void FileTranscriber::start() {
   m_output.clear();
   m_done = 0;
   m_parts.clear();
-  emit STATE_CHANGED();
+  emit transcriptReset();
+  emit stateChanged();
   run_chunk(0, 1);
 }
 
@@ -116,9 +118,12 @@ void FileTranscriber::run_format(int chunk, const QString& text, int attempt) {
 }
 
 void FileTranscriber::store(int chunk, const QString& text) {
-  m_parts << text;
   m_done = chunk + 1;
-  emit STATE_CHANGED();
+  if (!text.isEmpty()) {  // silent chunks add no line
+    m_parts << text;
+    emit chunkDone(text);
+  }
+  emit stateChanged();
   if (m_done < m_chunks) {
     run_chunk(m_done, 1);
   } else {
@@ -134,21 +139,21 @@ void FileTranscriber::write_output() {
     source.absolutePath() + "/" + source.completeBaseName() + "-gladys-transcription.txt";
   QSaveFile file(output);
   if (!file.open(QIODevice::WriteOnly | QIODevice::Text) ||
-      file.write(m_parts.join("\n\n").toUtf8()) < 0 || !file.commit()) {
+      file.write(m_parts.join("\n").toUtf8()) < 0 || !file.commit()) {
     fail(tr("Cannot write %1").arg(output));
     return;
   }
   m_output = output;
   m_busy = false;
   qCInfo(lcMain) << "file transcription written:" << output;
-  emit STATE_CHANGED();
+  emit stateChanged();
 }
 
 void FileTranscriber::fail(const QString& reason) {
   qCCritical(lcMain) << "file transcription failed:" << reason;
   m_busy = false;
   m_error = reason;
-  emit STATE_CHANGED();
+  emit stateChanged();
 }
 
 // Empty object on any network or HTTP error, so each caller decides whether to retry.

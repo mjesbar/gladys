@@ -11,7 +11,7 @@
 
 static const int SAMPLE_RATE = 16000;
 static const size_t MAX_SAMPLES = SAMPLE_RATE * 60 * 10;  // 10 min cap; Core auto-stops first
-static const ma_uint64 CHUNK_FRAMES = SAMPLE_RATE * 60;   // file transcription: 1 min chunks
+static const ma_uint64 CHUNK_FRAMES = SAMPLE_RATE * 30;   // file transcription: 30 s chunks
 
 STT::STT() : m_is_context_ready(false), m_is_device_ready(false), m_recognizer(nullptr) {
   memset(&m_context, 0, sizeof(m_context));
@@ -212,7 +212,7 @@ std::optional<FileInfo> STT::open_file(const QString& path) {
   return FileInfo{static_cast<qint64>(frames * 1000 / SAMPLE_RATE), m_file_chunks};
 }
 
-// Seeks to chunk index, then transcribes up to 1 min of it. Silent chunks give "".
+// Seeks to chunk index, then transcribes up to 30 s of it. Silent chunks give "".
 bool STT::read_file_chunk(int index, QString& text) {
   if (!m_is_file_open || index < 0 || index >= m_file_chunks) {
     return false;

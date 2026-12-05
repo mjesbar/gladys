@@ -1,4 +1,4 @@
-// File Transcription - Transcribes an audio file in 10 min chunks: ASR, then LLM per chunk, joined
+// File Transcription - Transcribes an audio file in 30 s chunks: ASR, then LLM per chunk, joined
 // into <name>-gladys-transcription.txt. Exposed to the File Transcription window.
 
 #ifndef TRANSCRIPTION_FILE_HPP
@@ -14,7 +14,7 @@
 
 class FileTranscriber : public QObject {
   Q_OBJECT
-  Q_PROPERTY(QVariantMap state READ state NOTIFY STATE_CHANGED)
+  Q_PROPERTY(QVariantMap state READ state NOTIFY stateChanged)
 
  public:
   explicit FileTranscriber(QObject* parent = nullptr);
@@ -26,7 +26,9 @@ class FileTranscriber : public QObject {
   bool busy() const { return m_busy; }  // dictation is locked while a file is in flight
 
  signals:
-  void STATE_CHANGED();
+  void stateChanged();
+  void transcriptReset();                    // a job or a new file starts: clear the transcript
+  void chunkDone(const QString& text);  // one formatted chunk, in order
 
  private:
   void open(const QString& path);
