@@ -226,7 +226,7 @@ $HOME/gladys/dist/gladys
 
 # License
 
-[PolyForm Shield License 1.0.0](LICENSE)
+[GPL-3.0](LICENSE)
 
 ---
 
