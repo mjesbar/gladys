@@ -152,9 +152,14 @@ Gladys listens to global keystrokes to detect the hotkey and injects keystrokes 
 pip install aqtinstall
 ```
 
-#### 2. Install Qt
+#### 2. Clone & Install Qt
 
 ```bash
+# Clone
+git clone https://github.com/mjesbar/gladys.git
+cd gladys
+
+# Install Qt6.8.3 at custom path
 scripts/qt-install.sh                                    # host OS/arch (default)
 scripts/qt-install.sh --os linux --arch x64              # --os: linux | macos | windows
                                                          # --arch: x64 | arm64
@@ -179,12 +184,9 @@ export QT_ROOT_DIR=$HOME/gladys/qt-6.8.3/macos          # macOS
 export QT_ROOT_DIR=$HOME/gladys/qt-6.8.3/msvc2022_64    # Windows
 ```
 
-#### 5. Clone, fetch dependencies and build
+#### 5. Build
 
 ```bash
-git clone https://github.com/mjesbar/gladys.git
-cd gladys
-
 scripts/build.sh                                        # host OS/arch (default)
 scripts/build.sh --os linux --arch x64 --ma-debug off   # --os: linux | macos | windows
                                                         # --arch: x64 | arm64
